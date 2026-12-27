@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tests-ran",
+    "kind": "tests_ran",
+    "params": { "min": 1 }
+  },
+  {
+    "id": "no-warnings-in-stderr",
+    "kind": "output_not_contains",
+    "severity": "advisory",
+    "params": { "value": "warning", "stream": "stderr" }
+  },
+  {
+    "id": "report-written",
+    "kind": "file_exists",
+    "params": { "path": "report.json" }
+  }
+]

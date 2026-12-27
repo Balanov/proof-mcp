@@ -88,10 +88,10 @@ class GateTests(unittest.TestCase):
         self.assertFalse(results[0].passed)
 
     def test_no_secrets_gate(self):
-        run = replace(self.run, stdout="token ghp_abcdefghijklmnopqrstuvwxyz0123")
+        run = replace(self.run, stdout="key AKIAIOSFODNN7EXAMPLE")
         results = evaluate_gates([Gate("s", "no_secrets", "blocking", {})], run, self.cls, ".")
         self.assertFalse(results[0].passed)
-        self.assertIn("github-token", results[0].detail)
+        self.assertIn("aws-access-key", results[0].detail)
 
     def test_no_error_markers_gate(self):
         run = replace(self.run, stderr="Traceback (most recent call last): boom")

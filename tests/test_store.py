@@ -108,12 +108,12 @@ class StoreTests(unittest.TestCase):
         self.assertEqual([item["run_id"] for item in only_pytest], [self.run.run_id])
 
     def test_export_redacts_secrets_by_default(self):
-        leaked = make_run(stdout="token ghp_abcdefghijklmnopqrstuvwxyz0123")
+        leaked = make_run(stdout="key AKIAIOSFODNN7EXAMPLE")
         self.store.save_run(leaked, self.cls, self.results, True)
         bundle = self.store.export(leaked.run_id)
-        self.assertNotIn("ghp_", bundle["stdout"])
+        self.assertNotIn("AKIA", bundle["stdout"])
         self.assertTrue(bundle["redacted"])
-        self.assertIn("ghp_", self.store.export(leaked.run_id, redact=False)["stdout"])
+        self.assertIn("AKIA", self.store.export(leaked.run_id, redact=False)["stdout"])
 
     def test_load_result_round_trip(self):
         self.save()

@@ -37,3 +37,6 @@ proof-mcp = "proof_mcp.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+proof_mcp = ["bench_data/*"]

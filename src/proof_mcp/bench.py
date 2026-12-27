@@ -29,8 +29,7 @@ from .classify import classify
 from .gates import default_gates, evaluate_gates, proven
 from .runner import run_command
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "bench" / "data" / "test.jsonl"
+DATA = Path(__file__).resolve().parent / "bench_data" / "test.jsonl"
 LABELS = ("success", "failure", "blocked", "unknown")
 THRESHOLDS = {"classification_accuracy": 0.90, "green_broken_rate": 0.90, "max_false_alarm_rate": 0.10}
 

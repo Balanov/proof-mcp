@@ -142,6 +142,8 @@ def _verdict(classification: Any) -> dict[str, Any]:
         "label": classification.label,
         "confidence": classification.confidence,
         "reasons": classification.reasons,
+        "source": classification.source,
+        "detail": classification.detail,
         "advisory": True,
     }
 
