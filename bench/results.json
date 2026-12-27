@@ -1,0 +1,377 @@
+{
+  "version": "0.1.0",
+  "generated_at": "2026-12-27T22:42:26Z",
+  "environment": {
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.28020-SP0",
+    "machine": "AMD64"
+  },
+  "classification": {
+    "n": 192,
+    "families": 48,
+    "accuracy": 0.9688,
+    "macro_f1": 0.9686,
+    "decided_by_rules": 40,
+    "model_only_accuracy": 0.9375,
+    "model_only_macro_f1": 0.9374,
+    "exit_code_baseline_accuracy": 0.4792,
+    "exit_code_baseline_macro_f1": 0.3194
+  },
+  "green_broken": {
+    "n": 17,
+    "flagged": 17,
+    "rate": 1.0,
+    "exit_code_baseline_flagged": 0,
+    "scenarios": [
+      {
+        "id": "zero-tests-unittest",
+        "command": "python -m unittest",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "zero tests ran"
+      },
+      {
+        "id": "zero-tests-pytest",
+        "command": "pytest -q",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "zero tests collected"
+      },
+      {
+        "id": "zero-tests-maven",
+        "command": "mvn test",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "zero tests ran"
+      },
+      {
+        "id": "zero-tests-jest",
+        "command": "npm test",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "no tests found"
+      },
+      {
+        "id": "no-test-files-go",
+        "command": "go test ./...",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "a package has no test files"
+      },
+      {
+        "id": "zero-examples-rspec",
+        "command": "rspec",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "zero tests ran"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "zero examples"
+      },
+      {
+        "id": "all-deselected",
+        "command": "pytest -q",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "every test was deselected"
+      },
+      {
+        "id": "all-skipped",
+        "command": "pytest -q",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "every test was skipped"
+      },
+      {
+        "id": "no-output",
+        "command": "./deploy.sh",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [
+          "command produced no output"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "output-not-empty"
+        ],
+        "what_is_wrong": "the command said nothing"
+      },
+      {
+        "id": "http-500",
+        "command": "curl -s https://api.example.com/health",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [
+          "server error status in output"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "no-server-errors"
+        ],
+        "what_is_wrong": "the server returned 500"
+      },
+      {
+        "id": "http-503-json",
+        "command": "curl -s https://api.example.com/orders",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [
+          "server error status in output"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "no-server-errors"
+        ],
+        "what_is_wrong": "the response says 503"
+      },
+      {
+        "id": "traceback-stderr",
+        "command": "python build.py",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [
+          "error marker in stderr"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "no-error-markers"
+        ],
+        "what_is_wrong": "a traceback with exit code 0"
+      },
+      {
+        "id": "panic-stderr",
+        "command": "go build ./...",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [
+          "error marker in stderr"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "no-error-markers"
+        ],
+        "what_is_wrong": "a panic with exit code 0"
+      },
+      {
+        "id": "error-line-stderr",
+        "command": "./migrate.sh",
+        "exit_code": 0,
+        "verdict": "blocked",
+        "reasons": [
+          "error marker in stderr"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "no-error-markers"
+        ],
+        "what_is_wrong": "an error line with exit code 0"
+      },
+      {
+        "id": "truncated-output",
+        "command": "cat report.txt",
+        "exit_code": 0,
+        "verdict": "unknown",
+        "reasons": [
+          "output was truncated"
+        ],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "output-not-truncated"
+        ],
+        "what_is_wrong": "the output was truncated"
+      },
+      {
+        "id": "failed-test-hidden",
+        "command": "pytest -q",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success",
+          "tests-ran"
+        ],
+        "what_is_wrong": "a test failed but the wrapper exited 0"
+      },
+      {
+        "id": "wrong-result",
+        "command": "./check.sh",
+        "exit_code": 0,
+        "verdict": "failure",
+        "reasons": [],
+        "proven": false,
+        "failed_gates": [
+          "verdict-success"
+        ],
+        "what_is_wrong": "the output says the result is wrong"
+      }
+    ]
+  },
+  "controls": {
+    "n": 10,
+    "proven": 10,
+    "false_alarm_rate": 0.0,
+    "scenarios": [
+      {
+        "id": "unittest-pass",
+        "command": "python -m unittest",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "pytest-pass",
+        "command": "pytest -q",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "maven-pass",
+        "command": "mvn test",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "jest-pass",
+        "command": "npm test",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "go-verbose-pass",
+        "command": "go test -v ./...",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "rspec-pass",
+        "command": "rspec",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "deploy-ok",
+        "command": "./deploy.sh",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "http-200",
+        "command": "curl -s https://api.example.com/health",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "build-ok",
+        "command": "python build.py",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      },
+      {
+        "id": "lint-ok",
+        "command": "npm run lint",
+        "exit_code": 0,
+        "verdict": "success",
+        "reasons": [],
+        "proven": true,
+        "failed_gates": []
+      }
+    ]
+  },
+  "thresholds": {
+    "classification_accuracy": 0.9,
+    "green_broken_rate": 0.9,
+    "max_false_alarm_rate": 0.1
+  },
+  "duration_s": 1.15,
+  "thresholds_passed": true
+}

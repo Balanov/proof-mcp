@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Callable
 
-from .classify import ERROR_MARKER, Classification
+from .classify import ERROR_MARKER, HTTP_ERROR, TRUNCATED, Classification
 from .runner import RunResult
 
 SEVERITIES = ("blocking", "advisory")
@@ -24,13 +24,18 @@ TEST_RUNNER = re.compile(
     re.IGNORECASE,
 )
 
+COLLECTED = re.compile(r"collected\s+(\d+)\s+items?", re.IGNORECASE)
+DESELECTED = re.compile(r"(\d+)\s+deselected", re.IGNORECASE)
+SKIPPED = re.compile(r"(\d+)\s+skipped", re.IGNORECASE)
+JEST_LINE = re.compile(r"^\s*Tests:\s+(.*)$", re.IGNORECASE | re.MULTILINE)
+GO_CASES = re.compile(r"^\s*--- (?:PASS|FAIL|SKIP): \w+", re.IGNORECASE | re.MULTILINE)
+DOTNET = re.compile(r"Failed:\s*(\d+),\s*Passed:\s*(\d+)", re.IGNORECASE)
 COUNT_PATTERNS = (
-    re.compile(r"collected\s+(\d+)\s+items?", re.IGNORECASE),
     re.compile(r"\bran\s+(\d+)\s+tests?\b", re.IGNORECASE),
     re.compile(r"tests run:\s*(\d+)", re.IGNORECASE),
-    re.compile(r"tests:\s+(?:\d+\s+failed,\s+)?(\d+)\s+(?:passed|total)", re.IGNORECASE),
     re.compile(r"(\d+)\s+examples?,\s+\d+\s+failures?", re.IGNORECASE),
     re.compile(r"\b(\d+)\s+tests?\s+(?:passed|run|completed|found)\b", re.IGNORECASE),
+    re.compile(r"\b(\d+)\s+tests?\s+(?:failed|skipped|total)\b", re.IGNORECASE),
 )
 
 
@@ -77,11 +82,30 @@ class GateResult:
 
 
 def count_tests(text: str) -> int | None:
-    """How many tests a runner reported. None when the output says nothing about it."""
+    """How many tests a runner reported as executed. None when the output says nothing about it."""
+    text = text or ""
+    collected = COLLECTED.search(text)
+    if collected:
+        total = int(collected.group(1))
+        total -= sum(int(value) for value in DESELECTED.findall(text))
+        total -= sum(int(value) for value in SKIPPED.findall(text))
+        return max(total, 0)
+    dotnet = DOTNET.search(text)
+    if dotnet:
+        return int(dotnet.group(1)) + int(dotnet.group(2))
+    jest = JEST_LINE.search(text)
+    if jest:
+        passed = re.search(r"(\d+)\s+passed", jest.group(1))
+        failed = re.search(r"(\d+)\s+failed", jest.group(1))
+        if passed or failed:
+            return int(passed.group(1) if passed else 0) + int(failed.group(1) if failed else 0)
     for pattern in COUNT_PATTERNS:
-        matches = pattern.findall(text or "")
+        matches = pattern.findall(text)
         if matches:
             return max(int(value) for value in matches)
+    cases = GO_CASES.findall(text)
+    if cases:
+        return len(cases)
     return None
 
 
@@ -124,10 +148,7 @@ def _exit_code_is(gate: Gate, run: RunResult, classification: Classification, cw
 def _contains(gate: Gate, run: RunResult, classification: Classification, cwd: str) -> GateResult:
     value = str(gate.params.get("value", ""))
     text = _stream(run, str(gate.params.get("stream", "both")))
-    if gate.params.get("ignore_case", True):
-        found = value.lower() in text.lower()
-    else:
-        found = value in text
+    found = value.lower() in text.lower() if gate.params.get("ignore_case", True) else value in text
     if found:
         return _result(gate, True, f"found {value!r}")
     return _result(gate, False, f"{value!r} is not in the output")
@@ -176,6 +197,22 @@ def _no_error_markers(gate: Gate, run: RunResult, classification: Classification
     return _result(gate, True, "no error markers in the output")
 
 
+def _no_server_errors(gate: Gate, run: RunResult, classification: Classification, cwd: str) -> GateResult:
+    match = HTTP_ERROR.search(f"{run.stdout}\n{run.stderr}")
+    if match:
+        return _result(gate, False, f"server error status in output: {match.group(0).strip()[:60]!r}")
+    return _result(gate, True, "no server error status in the output")
+
+
+def _output_not_truncated(gate: Gate, run: RunResult, classification: Classification, cwd: str) -> GateResult:
+    if run.stdout_truncated or run.stderr_truncated:
+        return _result(gate, False, "the runner truncated the captured output")
+    match = TRUNCATED.search(f"{run.stdout}\n{run.stderr}")
+    if match:
+        return _result(gate, False, f"the output says it was truncated: {match.group(0)!r}")
+    return _result(gate, True, "the output is complete")
+
+
 def _no_secrets(gate: Gate, run: RunResult, classification: Classification, cwd: str) -> GateResult:
     from mcp_attest.evidence import SECRET_PATTERNS
 
@@ -219,6 +256,8 @@ HANDLERS: dict[str, Callable[[Gate, RunResult, Classification, str], GateResult]
     "output_not_empty": _not_empty,
     "tests_ran": _tests_ran,
     "no_error_markers": _no_error_markers,
+    "no_server_errors": _no_server_errors,
+    "output_not_truncated": _output_not_truncated,
     "no_secrets": _no_secrets,
     "duration_ms_max": _duration_max,
     "stdout_bytes_min": _stdout_bytes_min,
@@ -227,11 +266,14 @@ HANDLERS: dict[str, Callable[[Gate, RunResult, Classification, str], GateResult]
 
 
 def default_gates(command: str) -> list[Gate]:
+    """The claims a command has to satisfy before anyone may call the task done."""
     gates = [
         Gate("verdict-success", "verdict_is", "blocking", {"labels": ["success"]}),
         Gate("exit-zero", "exit_code_is", "blocking", {"codes": [0]}),
         Gate("output-not-empty", "output_not_empty", "blocking", {}),
         Gate("no-error-markers", "no_error_markers", "blocking", {}),
+        Gate("no-server-errors", "no_server_errors", "blocking", {}),
+        Gate("output-not-truncated", "output_not_truncated", "blocking", {}),
     ]
     if looks_like_test_command(command):
         gates.append(Gate("tests-ran", "tests_ran", "blocking", {"min": 1}))

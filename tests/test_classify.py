@@ -50,7 +50,31 @@ class ClassifyTests(unittest.TestCase):
 
     def test_to_dict_shape(self):
         d = classify("pytest", 0, "3 passed", "").to_dict()
-        self.assertEqual(set(d), {"label", "confidence", "probabilities", "advisory", "reasons"})
+        self.assertEqual(set(d), {"label", "confidence", "probabilities", "advisory", "reasons", "source", "detail"})
+        self.assertEqual(d["source"], "model")
+
+    def test_negative_rule_only_vetoes_success(self):
+        c = classify("curl -s api", 0, '{"status": 503, "message": "down"}', "")
+        self.assertEqual(c.label, "failure")
+        self.assertEqual(c.source, "rules:http-5xx")
+        blocker = classify("mvn test", 1, "ERROR: Could not transfer artifact: authentication failed", "")
+        self.assertIn(blocker.label, ("blocked", "failure"))
+        self.assertTrue(blocker.source.startswith(("model+rules:", "rules:")))
+
+    def test_tests_passed_rule_needs_exit_zero(self):
+        c = classify("pytest", 1, "collected 3 items\n3 passed", "")
+        self.assertNotEqual(c.label, "success")
+
+    def test_nothing_ran_is_unknown(self):
+        c = classify("./gradlew test", 0, "NO-SOURCE\nSkipping task ':test' as it has no source files\nBUILD SUCCESSFUL", "")
+        self.assertEqual(c.label, "unknown")
+        self.assertEqual(c.source, "rules:nothing-ran")
+
+    def test_rules_take_precedence_over_the_model(self):
+        c = classify("mvn test", 0, "[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0\n[INFO] BUILD SUCCESS", "")
+        self.assertEqual(c.label, "success")
+        self.assertEqual(c.source, "rules:tests-passed")
+        self.assertEqual(c.confidence, 1.0)
 
     def test_classifier_unavailable_fails_closed(self):
         os.environ["PROOF_MCP_WEIGHTS"] = os.path.join(os.path.dirname(__file__), "no-such-weights.bin")

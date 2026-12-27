@@ -34,7 +34,10 @@ class HttpServerTests(unittest.TestCase):
             with urllib.request.urlopen(request, timeout=60) as response:
                 return response.status, response.read().decode("utf-8")
         except urllib.error.HTTPError as exc:
-            return exc.code, exc.read().decode("utf-8")
+            body = exc.read().decode("utf-8")
+            status = exc.code
+            exc.close()
+            return status, body
 
     def get(self, method="GET"):
         request = urllib.request.Request(f"http://127.0.0.1:{self.port}/mcp", method=method)
@@ -42,7 +45,9 @@ class HttpServerTests(unittest.TestCase):
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.status
         except urllib.error.HTTPError as exc:
-            return exc.code
+            status = exc.code
+            exc.close()
+            return status
 
     def test_tools_list_over_http(self):
         status, body = self.post({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
@@ -100,7 +105,9 @@ class HttpServerTests(unittest.TestCase):
                 with urllib.request.urlopen(request, timeout=30) as response:
                     return response.status
             except urllib.error.HTTPError as exc:
-                return exc.code
+                status = exc.code
+                exc.close()
+                return status
 
         self.assertEqual(call(None), 401)
         self.assertEqual(call("wrong"), 401)

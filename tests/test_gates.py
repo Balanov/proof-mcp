@@ -58,6 +58,9 @@ class GateTests(unittest.TestCase):
         self.assertEqual(count_tests("Tests: 3 passed, 3 total"), 3)
         self.assertEqual(count_tests("4 examples, 0 failures"), 4)
         self.assertEqual(count_tests("9 tests passed"), 9)
+        self.assertEqual(count_tests("Passed!  - Failed: 0, Passed: 1, Skipped: 0\nTest Run Successful."), 1)
+        self.assertEqual(count_tests("Failed!  - Failed: 1, Passed: 2, Skipped: 0\nTest Run Failed."), 3)
+        self.assertEqual(count_tests("0% tests passed, 0 tests failed out of 0"), 0)
         self.assertEqual(count_tests("Ran 0 tests"), 0)
         self.assertIsNone(count_tests("nothing here"))
 
@@ -121,6 +124,27 @@ class GateTests(unittest.TestCase):
     def test_result_to_dict(self):
         r = evaluate_gates([Gate("c", "output_contains", "blocking", {"value": "passed"})], self.run, self.cls, ".")[0]
         self.assertEqual(set(r.to_dict()), {"id", "kind", "severity", "passed", "detail"})
+
+    def test_count_tests_subtracts_deselected_and_skipped(self):
+        self.assertEqual(count_tests("collected 5 items\n3 passed, 2 skipped in 0.01s"), 3)
+        self.assertEqual(count_tests("collected 4 items\n\n4 deselected in 0.01s"), 0)
+        self.assertEqual(count_tests("collected 2 items\n\n2 skipped in 0.01s"), 0)
+
+    def test_count_tests_jest_and_go(self):
+        self.assertEqual(count_tests("Tests:       2 skipped, 3 passed, 5 total"), 3)
+        self.assertEqual(count_tests("--- PASS: TestAdd (0.00s)\n--- PASS: TestSub (0.00s)\nPASS\nok  \texample.com/pkg"), 2)
+
+    def test_server_error_and_truncation_gates(self):
+        run = replace(self.run, stdout="HTTP/1.1 500 Internal Server Error")
+        self.assertFalse(evaluate_gates([Gate("s", "no_server_errors", "blocking", {})], run, self.cls, ".")[0].passed)
+        cut = replace(self.run, stdout="head\n[truncated]\ntail")
+        self.assertFalse(evaluate_gates([Gate("t", "output_not_truncated", "blocking", {})], cut, self.cls, ".")[0].passed)
+        self.assertTrue(evaluate_gates([Gate("t", "output_not_truncated", "blocking", {})], self.run, self.cls, ".")[0].passed)
+
+    def test_default_gates_include_the_new_checks(self):
+        kinds = [gate.kind for gate in default_gates("pytest")]
+        self.assertIn("no_server_errors", kinds)
+        self.assertIn("output_not_truncated", kinds)
 
 
 if __name__ == "__main__":

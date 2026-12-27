@@ -1,9 +1,11 @@
 """Semantic outcome classification with deterministic reasons.
 
-The label comes from the Verdict model, a 197 KB local classifier shipped by
-``verdict-tiny``. The reasons come from regular expressions, so every verdict
-can be explained without a model in the loop. The classification is advisory:
-the gates decide what is proven.
+The label comes from a deterministic rule when a tool's own output is
+unambiguous, and from the Verdict model otherwise. A rule that finds something
+wrong only vetoes "success": the model still decides between failure, blocked
+and unknown. The reasons come from regular expressions, so every verdict can
+be explained without a model in the loop. The classification is advisory: the
+gates decide what is proven.
 """
 from __future__ import annotations
 
@@ -13,12 +15,15 @@ from dataclasses import asdict, dataclass, field
 from typing import Any
 
 ZERO_TESTS = re.compile(
-    r"collected 0 items|no tests ran|no tests found|\bran 0 tests\b|tests run:\s*0\b|no test files|"
+    r"collected 0 items|no tests ran|no tests found|no tests were found|\bran 0 tests\b|tests run:\s*0\b|no test files|"
     r"\b0 tests?\b[^\n]{0,40}\b(?:passed|run|found|completed)\b|\b0 passing\b|"
-    r"\b0 examples?,\s*0 failures?\b",
+    r"\b0 examples?,\s*0 failures?\b|\b0 tests?\b[^\n]{0,30}\bout of 0\b",
     re.IGNORECASE,
 )
-HTTP_ERROR = re.compile(r"\bHTTP/\d\.\d\s+5\d\d\b|\bstatus(?: code)?[:=]?\s*5\d\d\b", re.IGNORECASE)
+HTTP_ERROR = re.compile(
+    r"\bHTTP/\d\.\d\s+5\d\d\b|\bstatus(?: code)?[\"']?\s*[:=]\s*[\"']?\s*5\d\d\b",
+    re.IGNORECASE,
+)
 ERROR_MARKER = re.compile(
     r"Traceback \(most recent call last\)|^\s*panic:|\bSegmentation fault\b|"
     r"^\s*(?:ERROR|FATAL)\b|\bfatal error\b|\bUnhandled exception\b",
@@ -39,6 +44,8 @@ class Classification:
     probabilities: dict[str, float]
     advisory: bool
     reasons: list[str] = field(default_factory=list)
+    source: str = "model"
+    detail: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -82,6 +89,13 @@ def detect_reasons(
     return reasons
 
 
+def _predict(command: str, code: int, stdout: str, stderr: str) -> dict[str, Any] | None:
+    try:
+        return _model().predict(command or "", code, stdout or "", stderr or "")
+    except Exception:
+        return None
+
+
 def classify(
     command: str,
     exit_code: int | None,
@@ -90,16 +104,39 @@ def classify(
     timed_out: bool = False,
 ) -> Classification:
     """Label the outcome and list the reasons. Fails closed when the model is missing."""
+    from .outcome import decide
+
     reasons = detect_reasons(command, exit_code, stdout, stderr, timed_out)
+    rule = decide(command, exit_code, stdout, stderr, timed_out)
     code = TIMEOUT_EXIT_CODE if exit_code is None else int(exit_code)
-    try:
-        prediction = _model().predict(command or "", code, stdout or "", stderr or "")
-    except Exception as exc:  # the model is optional at runtime; proof must stay fail-closed
-        return Classification("unknown", 0.0, {}, True, reasons + [f"classifier unavailable: {exc}"])
+
+    if rule is not None and not rule.is_negative:
+        return Classification(rule.label, 1.0, {rule.label: 1.0}, True, reasons, rule.source, rule.detail)
+
+    prediction = _predict(command, code, stdout, stderr)
+    if rule is not None:
+        if prediction is None or prediction["label"] == "success":
+            detail = rule.detail if prediction is None else f"{rule.detail}; the model said success, the output contradicts it"
+            return Classification(rule.label, 1.0, {rule.label: 1.0}, True, reasons, rule.source, detail)
+        label = prediction["label"]
+        return Classification(
+            label,
+            prediction["confidence"],
+            prediction["probabilities"],
+            True,
+            reasons,
+            f"model+{rule.source}",
+            f"{rule.detail}; the model chose {label}",
+        )
+
+    if prediction is None:
+        return Classification("unknown", 0.0, {}, True, reasons + ["classifier unavailable"], "unavailable", "the Verdict model could not be loaded")
     return Classification(
         label=prediction["label"],
         confidence=prediction["confidence"],
         probabilities=prediction["probabilities"],
         advisory=True,
         reasons=reasons,
+        source="model",
+        detail="the Verdict model classified the outcome",
     )
