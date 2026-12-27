@@ -66,10 +66,10 @@ Evidence chain: 3 records, verified: True
 
 ## Установка
 
+Пакета пока нет на PyPI. До тех пор ставьте wheel из [последнего релиза](https://github.com/Balanov/proof-mcp/releases/latest):
+
 ```sh
-pipx install proof-mcp        # изолированный CLI и сервер
-uvx proof-mcp serve           # разовый запуск
-pip install proof-mcp
+python -m pip install proof_mcp-0.1.1-py3-none-any.whl
 ```
 
 Из исходников:

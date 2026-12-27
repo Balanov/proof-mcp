@@ -66,10 +66,10 @@ Two limits on these numbers. The 192 records are synthetic (the held-out set of 
 
 ## Install
 
+The package is not on PyPI yet. Until it is, install the wheel from the [latest release](https://github.com/Balanov/proof-mcp/releases/latest):
+
 ```sh
-pipx install proof-mcp        # isolated CLI and server
-uvx proof-mcp serve           # one-shot
-pip install proof-mcp
+python -m pip install proof_mcp-0.1.1-py3-none-any.whl
 ```
 
 From source:

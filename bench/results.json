@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "generated_at": "2026-12-27T22:46:28Z",
+  "version": "0.1.1",
+  "generated_at": "2026-12-27T22:55:06Z",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.28020-SP0",
@@ -372,6 +372,6 @@
     "green_broken_rate": 0.9,
     "max_false_alarm_rate": 0.1
   },
-  "duration_s": 1.15,
+  "duration_s": 1.16,
   "thresholds_passed": true
 }
