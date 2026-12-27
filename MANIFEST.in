@@ -1,0 +1,4 @@
+include LICENSE README.md README_RU.md CHANGELOG.md SECURITY.md
+recursive-include tests *.py
+recursive-include examples *.py *.json
+recursive-include bench *.json
