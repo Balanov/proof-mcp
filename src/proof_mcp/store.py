@@ -179,7 +179,7 @@ class ProofStore:
         items: list[dict[str, Any]] = []
         for record in reversed(records):
             body = record.get("body")
-            if not isinstance(body, dict):
+            if record.get("type") != "proof" or not isinstance(body, dict):
                 continue
             command = shlex.join(body.get("argv") or [])
             if command_contains and command_contains.lower() not in command.lower():
@@ -197,9 +197,53 @@ class ProofStore:
                 break
         return items
 
+    def count_records(self) -> int:
+        return len(self._read_chain())
+
+    def append_check(
+        self,
+        run_id: str,
+        results: list[GateResult],
+        is_proven: bool,
+        key: str | None = None,
+    ) -> dict[str, Any]:
+        """Record a re-check of a stored run as a new link in the chain."""
+        from datetime import datetime, timezone
+
+        from mcp_attest.receipts import GENESIS, chain_hash, sign
+
+        self.load_run(run_id)
+        body = {
+            "kind": "check",
+            "run_id": run_id,
+            "ts": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ"),
+            "gates": [
+                {"id": item.id, "kind": item.kind, "severity": item.severity, "passed": item.passed}
+                for item in results
+            ],
+            "proven": is_proven,
+        }
+        records = self._read_chain()
+        prev = str(records[-1].get("hash")) if records else GENESIS
+        digest = chain_hash(prev, body)
+        record: dict[str, Any] = {
+            "type": "check",
+            "id": f"p{len(records) + 1:06d}",
+            "prev": prev,
+            "body": body,
+            "hash": digest,
+        }
+        signature = sign(digest, key)
+        if signature:
+            record["sig"] = signature
+        self.root.mkdir(parents=True, exist_ok=True)
+        with open(self.chain_path, "a", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
+        return record
+
     def find_record(self, run_id: str) -> dict[str, Any] | None:
         for record in reversed(self._read_chain()):
-            if isinstance(record.get("body"), dict) and record["body"].get("run_id") == run_id:
+            if record.get("type") == "proof" and isinstance(record.get("body"), dict) and record["body"].get("run_id") == run_id:
                 return record
         return None
 
@@ -234,7 +278,7 @@ class ProofStore:
                     problems.append(f"{rid}: signature does not verify")
             elif signature:
                 problems.append(f"{rid}: the record is signed but no key was given to verify it")
-            if check_artifacts:
+            if check_artifacts and "stdout_sha256" in body:
                 run_id = body.get("run_id")
                 for stream in STREAMS:
                     path = self.runs_dir / str(run_id) / f"{stream}.txt"
