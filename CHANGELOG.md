@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 - 2026-12-28
+
+- Fixed a test that compared a temporary directory by full path and failed on Windows runners where the path uses a short name.
+- The release workflow installs the package before running the tests.
+
 ## 0.1.0 - 2026-12-28
 
 First release.

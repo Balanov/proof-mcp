@@ -37,9 +37,11 @@ class RunnerTests(unittest.TestCase):
 
     def test_cwd_is_used(self):
         import tempfile
+        from pathlib import Path
         with tempfile.TemporaryDirectory() as tmp:
             r = run_command([sys.executable, "-c", "import os; print(os.getcwd())"], cwd=tmp)
-            self.assertIn(tmp.replace("\\", "/").lower(), r.stdout.replace("\\", "/").lower())
+            # The runner's path can be a short name (RUNNER~1); the directory name is the stable part.
+            self.assertIn(Path(tmp).name.lower(), r.stdout.strip().lower())
 
     def test_env_override(self):
         r = run_command([sys.executable, "-c", "import os; print(os.environ['PROOF_TEST'])"], env={"PROOF_TEST": "42"})
