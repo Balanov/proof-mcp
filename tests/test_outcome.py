@@ -49,6 +49,10 @@ class OutcomeRuleTests(unittest.TestCase):
             outcome = self.decide("pytest", 0, text)
             self.assertEqual(outcome.label, "failure", text)
 
+    def test_node_marks_without_a_summary(self):
+        self.assertEqual(self.decide("node --test x.test.js", 0, "✖ answer (0.8ms)").label, "failure")
+        self.assertEqual(self.decide("node --test x.test.js", 0, "✔ answer (0.7ms)").label, "success")
+
     def test_passing_tests_are_success(self):
         cases = (
             ("pytest -q", "collected 3 items\n\n3 passed in 0.01s"),

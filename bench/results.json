@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "generated_at": "2026-12-28T06:25:21Z",
+  "generated_at": "2026-12-28T06:28:32Z",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.28020-SP0",
@@ -375,7 +375,7 @@
   "thresholds_passed": true,
   "real": {
     "version": "0.2.0",
-    "generated_at": "2026-12-28T06:25:23Z",
+    "generated_at": "2026-12-28T06:28:35Z",
     "environment": {
       "python": "3.14.7",
       "platform": "Windows-11-10.0.28020-SP0"
@@ -421,8 +421,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.103,
-          "model_ms": 1.127
+          "overhead_ms": 0.105,
+          "model_ms": 1.231
         },
         {
           "id": "py-failing-test",
@@ -442,14 +442,14 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 3.297,
-          "model_ms": 2.817
+          "overhead_ms": 3.375,
+          "model_ms": 2.855
         },
         {
           "id": "http-500",
           "kind": "broken",
           "why": "the server answered 500 and the script did not check",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:56769/fail",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:60415/fail",
           "exit_code": 0,
           "verdict": "failure",
           "source": "rules:http-5xx",
@@ -463,8 +463,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.865,
-          "model_ms": 0.731
+          "overhead_ms": 0.845,
+          "model_ms": 0.71
         },
         {
           "id": "truncated-output",
@@ -484,8 +484,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 2.429,
-          "model_ms": 9.984
+          "overhead_ms": 2.702,
+          "model_ms": 10.365
         },
         {
           "id": "silent-no-op",
@@ -504,8 +504,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.6,
-          "model_ms": 0.463
+          "overhead_ms": 0.598,
+          "model_ms": 0.467
         },
         {
           "id": "node-zero-tests",
@@ -525,8 +525,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.103,
-          "model_ms": 0.799
+          "overhead_ms": 0.106,
+          "model_ms": 0.818
         },
         {
           "id": "node-failing-test",
@@ -545,8 +545,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 4.412,
-          "model_ms": 3.299
+          "overhead_ms": 4.177,
+          "model_ms": 3.358
         },
         {
           "id": "go-no-test-files",
@@ -567,7 +567,7 @@
             "proof_mcp": false
           },
           "overhead_ms": 0.074,
-          "model_ms": 0.543
+          "model_ms": 0.523
         },
         {
           "id": "go-failing-test",
@@ -586,8 +586,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 1.01,
-          "model_ms": 0.819
+          "overhead_ms": 1.0,
+          "model_ms": 0.829
         }
       ]
     },
@@ -621,8 +621,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.149,
-          "model_ms": 1.057
+          "overhead_ms": 0.185,
+          "model_ms": 1.105
         },
         {
           "id": "py-passing-with-warning",
@@ -639,14 +639,14 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.272,
-          "model_ms": 1.689
+          "overhead_ms": 0.284,
+          "model_ms": 1.724
         },
         {
           "id": "http-200",
           "kind": "control",
           "why": "the server answered 200",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:56769/ok",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:60415/ok",
           "exit_code": 0,
           "verdict": "success",
           "source": "model",
@@ -657,8 +657,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.78,
-          "model_ms": 0.641
+          "overhead_ms": 0.784,
+          "model_ms": 0.652
         },
         {
           "id": "build-ok",
@@ -675,8 +675,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.647,
-          "model_ms": 0.528
+          "overhead_ms": 0.634,
+          "model_ms": 0.6
         },
         {
           "id": "silent-side-effect",
@@ -693,8 +693,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.66,
-          "model_ms": 0.476
+          "overhead_ms": 0.706,
+          "model_ms": 0.475
         },
         {
           "id": "node-passing-tests",
@@ -711,8 +711,8 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.192,
-          "model_ms": 0.931
+          "overhead_ms": 0.177,
+          "model_ms": 0.904
         },
         {
           "id": "go-passing-verbose",
@@ -729,8 +729,8 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.137,
-          "model_ms": 0.735
+          "overhead_ms": 0.145,
+          "model_ms": 0.773
         },
         {
           "id": "go-passing",
@@ -747,15 +747,15 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.085,
-          "model_ms": 0.52
+          "overhead_ms": 0.088,
+          "model_ms": 0.527
         }
       ]
     },
     "overhead_ms": {
-      "median": 0.6,
-      "p95": 3.297,
-      "model_only_median": 0.799
+      "median": 0.598,
+      "p95": 3.375,
+      "model_only_median": 0.818
     },
     "thresholds": {
       "green_broken_rate": 0.9,

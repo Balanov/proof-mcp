@@ -32,6 +32,7 @@ SKIPPED = re.compile(r"(\d+)\s+skipped", re.IGNORECASE)
 JEST_LINE = re.compile(r"^\s*Tests:\s+(.*)$", re.IGNORECASE | re.MULTILINE)
 GO_CASES = re.compile(r"^\s*--- (?:PASS|FAIL|SKIP): \w+", re.IGNORECASE | re.MULTILINE)
 NODE_TESTS = re.compile(r"^\s*[ℹi]\s+tests\s+(\d+)", re.IGNORECASE | re.MULTILINE)
+NODE_CASES = re.compile(r"^\s*[✔✓✖✗]\s+\S", re.MULTILINE)
 GO_OK = re.compile(r"^ok\s+\S+\s+[0-9.]+s\b", re.MULTILINE)
 DOTNET = re.compile(r"Failed:\s*(\d+),\s*Passed:\s*(\d+)", re.IGNORECASE)
 COUNT_PATTERNS = (
@@ -113,6 +114,9 @@ def count_tests(text: str) -> int | None:
     node = NODE_TESTS.search(text)
     if node:
         return int(node.group(1))
+    node_cases = NODE_CASES.findall(text)
+    if node_cases:
+        return len(node_cases)
     ok_lines = GO_OK.findall(text)
     if ok_lines:
         return len(ok_lines)

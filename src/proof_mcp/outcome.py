@@ -38,7 +38,7 @@ FAILED_COUNT = re.compile(r"\b([1-9]\d*)\s+(?:failed|failures?|errors?|problems?
 FAILED_FIELD = re.compile(r"\b(?:failures?|errors?|failed)\s*:\s*([1-9]\d*)\b", re.IGNORECASE)
 FAILED_WORD = re.compile(
     r"^\s*FAIL\b(?!\w)|^\s*--- FAIL:|^\s*FAILURE:|\bFAILED\s*\(|\bTest Run Failed\b|\bBUILD FAILED\b|\bBUILD FAILURE\b|"
-    r"^\s*[ℹi]\s+fail\s+[1-9]\d*\b",
+    r"^\s*[ℹi]\s+fail\s+[1-9]\d*\b|^\s*[✖✗]\s+\S",
     re.IGNORECASE | re.MULTILINE,
 )
 SUCCESS_PHRASE = re.compile(

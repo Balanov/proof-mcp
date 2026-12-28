@@ -143,6 +143,8 @@ class GateTests(unittest.TestCase):
     def test_count_tests_jest_and_go(self):
         self.assertEqual(count_tests("Tests:       2 skipped, 3 passed, 5 total"), 3)
         self.assertEqual(count_tests("--- PASS: TestAdd (0.00s)\n--- PASS: TestSub (0.00s)\nPASS\nok  \texample.com/pkg"), 2)
+        self.assertEqual(count_tests("✔ answer (0.7ms)\n✖ other (0.1ms)"), 2)
+        self.assertEqual(count_tests("ok  \texample.com/pkg\t0.02s"), 1)
 
     def test_server_error_and_truncation_gates(self):
         run = replace(self.run, stdout="HTTP/1.1 500 Internal Server Error")
