@@ -144,6 +144,8 @@ class GateTests(unittest.TestCase):
         self.assertEqual(count_tests("Tests:       2 skipped, 3 passed, 5 total"), 3)
         self.assertEqual(count_tests("--- PASS: TestAdd (0.00s)\n--- PASS: TestSub (0.00s)\nPASS\nok  \texample.com/pkg"), 2)
         self.assertEqual(count_tests("✔ answer (0.7ms)\n✖ other (0.1ms)"), 2)
+        self.assertEqual(count_tests("TAP version 13\n# Subtest: answer\nok 1 - answer\n1..1\n# tests 1\n# pass 1\n# fail 0"), 1)
+        self.assertEqual(count_tests("TAP version 13\n# Subtest: answer\nnot ok 1 - answer\n1..1"), 1)
         self.assertEqual(count_tests("ok  \texample.com/pkg\t0.02s"), 1)
 
     def test_server_error_and_truncation_gates(self):

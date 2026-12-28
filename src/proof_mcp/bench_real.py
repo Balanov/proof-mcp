@@ -215,6 +215,7 @@ def _evaluate(item: dict[str, Any], run: RunResult, model: Any) -> dict[str, Any
         "verdict": classification.label,
         "source": classification.source,
         "failed_gates": [gate.id for gate in results if not gate.passed],
+        "output_preview": text[:300],
         "checks": {
             "exit_code": exit_ok,
             "grep": exit_ok and not GREP.search(text),

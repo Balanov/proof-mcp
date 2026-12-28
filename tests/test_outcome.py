@@ -49,6 +49,12 @@ class OutcomeRuleTests(unittest.TestCase):
             outcome = self.decide("pytest", 0, text)
             self.assertEqual(outcome.label, "failure", text)
 
+    def test_node_tap_output(self):
+        passing = "TAP version 13\n# Subtest: answer\nok 1 - answer\n1..1\n# tests 1\n# pass 1\n# fail 0"
+        failing = "TAP version 13\n# Subtest: answer\nnot ok 1 - answer\n1..1\n# tests 1\n# pass 0\n# fail 1"
+        self.assertEqual(self.decide("node --test x.test.js", 0, passing).label, "success")
+        self.assertEqual(self.decide("node --test x.test.js", 0, failing).label, "failure")
+
     def test_node_marks_without_a_summary(self):
         self.assertEqual(self.decide("node --test x.test.js", 0, "✖ answer (0.8ms)").label, "failure")
         self.assertEqual(self.decide("node --test x.test.js", 0, "✔ answer (0.7ms)").label, "success")
