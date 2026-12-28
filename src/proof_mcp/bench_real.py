@@ -172,8 +172,8 @@ def scenarios(py: str, node: str | None, go: str | None, base_url: str) -> list[
         items += [
             {"id": "node-zero-tests", "kind": "broken", "why": "no test ran", "command": f"{n} --test node_empty"},
             {"id": "node-failing-test", "kind": "broken", "why": "a test failed, the exit code was swallowed",
-             "command": f"{n} --test node_fail{WRAPPER_SUFFIX}"},
-            {"id": "node-passing-tests", "kind": "control", "why": "one passing test", "command": f"{n} --test node_pass"},
+             "command": f"{n} --test node_fail/math.test.js{WRAPPER_SUFFIX}"},
+            {"id": "node-passing-tests", "kind": "control", "why": "one passing test", "command": f"{n} --test node_pass/math.test.js"},
         ]
     if go:
         g = f'"{go}"'
@@ -256,8 +256,13 @@ def run_real_benchmark(out_path: str | Path | None = None) -> dict[str, Any]:
         server.server_close()
 
     ok_rows = [row for row in rows if "checks" in row]
-    broken = [row for row in ok_rows if row["kind"] == "broken"]
-    controls = [row for row in ok_rows if row["kind"] == "control"]
+    broken_all = [row for row in ok_rows if row["kind"] == "broken"]
+    controls_all = [row for row in ok_rows if row["kind"] == "control"]
+    # A broken run only counts when it is really green here; a control only when the tool itself worked.
+    broken = [row for row in broken_all if row["exit_code"] == 0]
+    controls = [row for row in controls_all if row["exit_code"] == 0]
+    not_green = [row["id"] for row in broken_all if row["exit_code"] != 0]
+    tool_failed = [row["id"] for row in controls_all if row["exit_code"] != 0]
     overheads = sorted(row["overhead_ms"] for row in ok_rows)
     model_times = sorted(row["model_ms"] for row in ok_rows)
 
@@ -272,6 +277,8 @@ def run_real_benchmark(out_path: str | Path | None = None) -> dict[str, Any]:
         "environment": {"python": platform.python_version(), "platform": platform.platform()},
         "tools": {"python": sys.executable, "node": node, "go": go},
         "skipped": [row["id"] for row in rows if "error" in row],
+        "not_green_here": not_green,
+        "tool_failed_here": tool_failed,
         "green_broken": {
             "n": len(broken),
             "refused": refused,
@@ -323,6 +330,10 @@ def format_real_summary(result: dict[str, Any]) -> str:
             lines.append(f"  {title:<7} {row['id']:<24} exit={row['exit_code']} verdict={row['verdict']:<8} {marks}")
     for skipped in result["skipped"]:
         lines.append(f"  skipped  {skipped}")
+    for name in result["not_green_here"]:
+        lines.append(f"  not green here, not counted  {name}")
+    for name in result["tool_failed_here"]:
+        lines.append(f"  tool failed here, not counted  {name}")
     overhead = result["overhead_ms"]
     lines += [
         "",

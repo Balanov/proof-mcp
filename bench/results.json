@@ -1,6 +1,6 @@
 {
   "version": "0.2.0",
-  "generated_at": "2026-12-28T06:18:53Z",
+  "generated_at": "2026-12-28T06:25:21Z",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.28020-SP0",
@@ -371,11 +371,11 @@
     "green_broken_rate": 0.9,
     "max_false_alarm_rate": 0.1
   },
-  "duration_s": 1.49,
+  "duration_s": 1.19,
   "thresholds_passed": true,
   "real": {
     "version": "0.2.0",
-    "generated_at": "2026-12-28T06:18:56Z",
+    "generated_at": "2026-12-28T06:25:23Z",
     "environment": {
       "python": "3.14.7",
       "platform": "Windows-11-10.0.28020-SP0"
@@ -386,6 +386,8 @@
       "go": "C:\\Program Files\\Go\\bin\\go.EXE"
     },
     "skipped": [],
+    "not_green_here": [],
+    "tool_failed_here": [],
     "green_broken": {
       "n": 9,
       "refused": {
@@ -419,8 +421,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.106,
-          "model_ms": 1.158
+          "overhead_ms": 0.103,
+          "model_ms": 1.127
         },
         {
           "id": "py-failing-test",
@@ -440,14 +442,14 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 3.455,
-          "model_ms": 2.967
+          "overhead_ms": 3.297,
+          "model_ms": 2.817
         },
         {
           "id": "http-500",
           "kind": "broken",
           "why": "the server answered 500 and the script did not check",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:52109/fail",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:56769/fail",
           "exit_code": 0,
           "verdict": "failure",
           "source": "rules:http-5xx",
@@ -461,8 +463,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.893,
-          "model_ms": 0.759
+          "overhead_ms": 0.865,
+          "model_ms": 0.731
         },
         {
           "id": "truncated-output",
@@ -482,8 +484,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 2.447,
-          "model_ms": 10.173
+          "overhead_ms": 2.429,
+          "model_ms": 9.984
         },
         {
           "id": "silent-no-op",
@@ -502,8 +504,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.619,
-          "model_ms": 0.485
+          "overhead_ms": 0.6,
+          "model_ms": 0.463
         },
         {
           "id": "node-zero-tests",
@@ -523,14 +525,14 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.12,
-          "model_ms": 0.868
+          "overhead_ms": 0.103,
+          "model_ms": 0.799
         },
         {
           "id": "node-failing-test",
           "kind": "broken",
           "why": "a test failed, the exit code was swallowed",
-          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_fail || exit 0",
+          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_fail/math.test.js || exit 0",
           "exit_code": 0,
           "verdict": "failure",
           "source": "model+rules:failures-reported",
@@ -543,8 +545,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 5.138,
-          "model_ms": 4.775
+          "overhead_ms": 4.412,
+          "model_ms": 3.299
         },
         {
           "id": "go-no-test-files",
@@ -564,8 +566,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.08,
-          "model_ms": 0.538
+          "overhead_ms": 0.074,
+          "model_ms": 0.543
         },
         {
           "id": "go-failing-test",
@@ -584,8 +586,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 1.0,
-          "model_ms": 0.83
+          "overhead_ms": 1.01,
+          "model_ms": 0.819
         }
       ]
     },
@@ -619,8 +621,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.156,
-          "model_ms": 1.067
+          "overhead_ms": 0.149,
+          "model_ms": 1.057
         },
         {
           "id": "py-passing-with-warning",
@@ -637,14 +639,14 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.275,
-          "model_ms": 1.722
+          "overhead_ms": 0.272,
+          "model_ms": 1.689
         },
         {
           "id": "http-200",
           "kind": "control",
           "why": "the server answered 200",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:52109/ok",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:56769/ok",
           "exit_code": 0,
           "verdict": "success",
           "source": "model",
@@ -655,8 +657,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.791,
-          "model_ms": 0.684
+          "overhead_ms": 0.78,
+          "model_ms": 0.641
         },
         {
           "id": "build-ok",
@@ -673,8 +675,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.652,
-          "model_ms": 0.539
+          "overhead_ms": 0.647,
+          "model_ms": 0.528
         },
         {
           "id": "silent-side-effect",
@@ -691,14 +693,14 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.626,
-          "model_ms": 0.488
+          "overhead_ms": 0.66,
+          "model_ms": 0.476
         },
         {
           "id": "node-passing-tests",
           "kind": "control",
           "why": "one passing test",
-          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_pass",
+          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_pass/math.test.js",
           "exit_code": 0,
           "verdict": "success",
           "source": "rules:tests-passed",
@@ -709,8 +711,8 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.185,
-          "model_ms": 0.88
+          "overhead_ms": 0.192,
+          "model_ms": 0.931
         },
         {
           "id": "go-passing-verbose",
@@ -727,8 +729,8 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.149,
-          "model_ms": 0.736
+          "overhead_ms": 0.137,
+          "model_ms": 0.735
         },
         {
           "id": "go-passing",
@@ -745,15 +747,15 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.102,
-          "model_ms": 0.541
+          "overhead_ms": 0.085,
+          "model_ms": 0.52
         }
       ]
     },
     "overhead_ms": {
-      "median": 0.619,
-      "p95": 3.455,
-      "model_only_median": 0.83
+      "median": 0.6,
+      "p95": 3.297,
+      "model_only_median": 0.799
     },
     "thresholds": {
       "green_broken_rate": 0.9,
