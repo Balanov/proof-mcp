@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 - 2026-12-28
+
+- The real-tool benchmark passes file paths to `node --test`, counts only runs that are green on the host, and keeps a short output preview for every run. It now passes on the Linux and Windows runners.
+- Test counting and failure detection read Node's TAP output as well as the spec reporter.
+
 ## 0.2.0 - 2026-12-28
 
 - Real-tool benchmark (`proof-mcp bench --real`): real runs of Python's unittest, Node's test runner, the Go toolchain and a local HTTP server, compared against three alternative checks (exit code, grep, the model alone). proof-mcp refuses 9 of 9 green-but-broken runs with no false alarms on 8 clean runs; grep refuses 5 of 9 with 1 false alarm; the model alone refuses 5 of 9 with 3 false alarms.

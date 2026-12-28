@@ -1,6 +1,6 @@
 {
-  "version": "0.2.0",
-  "generated_at": "2026-12-28T06:31:54Z",
+  "version": "0.2.1",
+  "generated_at": "2026-12-28T06:35:35Z",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.28020-SP0",
@@ -371,11 +371,11 @@
     "green_broken_rate": 0.9,
     "max_false_alarm_rate": 0.1
   },
-  "duration_s": 1.14,
+  "duration_s": 1.16,
   "thresholds_passed": true,
   "real": {
-    "version": "0.2.0",
-    "generated_at": "2026-12-28T06:31:57Z",
+    "version": "0.2.1",
+    "generated_at": "2026-12-28T06:35:38Z",
     "environment": {
       "python": "3.14.7",
       "platform": "Windows-11-10.0.28020-SP0"
@@ -422,8 +422,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.1,
-          "model_ms": 1.109
+          "overhead_ms": 0.122,
+          "model_ms": 1.185
         },
         {
           "id": "py-failing-test",
@@ -437,21 +437,21 @@
             "verdict-success",
             "no-error-markers"
           ],
-          "output_preview": "\nF\n======================================================================\nFAIL: test_answer (test_math.MathTest.test_answer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\Admin\\AppData\\Local\\Temp\\tmpb8wj34a9\\tests_fail\\test",
+          "output_preview": "\nF\n======================================================================\nFAIL: test_answer (test_math.MathTest.test_answer)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"C:\\Users\\Admin\\AppData\\Local\\Temp\\tmp500i_7xt\\tests_fail\\test",
           "checks": {
             "exit_code": true,
             "grep": false,
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 3.376,
-          "model_ms": 2.815
+          "overhead_ms": 3.348,
+          "model_ms": 2.824
         },
         {
           "id": "http-500",
           "kind": "broken",
           "why": "the server answered 500 and the script did not check",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:63650/fail",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:58823/fail",
           "exit_code": 0,
           "verdict": "failure",
           "source": "rules:http-5xx",
@@ -466,8 +466,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.832,
-          "model_ms": 0.702
+          "overhead_ms": 0.846,
+          "model_ms": 0.716
         },
         {
           "id": "truncated-output",
@@ -488,8 +488,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 2.417,
-          "model_ms": 10.676
+          "overhead_ms": 2.534,
+          "model_ms": 10.221
         },
         {
           "id": "silent-no-op",
@@ -509,8 +509,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 0.585,
-          "model_ms": 0.462
+          "overhead_ms": 0.602,
+          "model_ms": 0.466
         },
         {
           "id": "node-zero-tests",
@@ -524,7 +524,7 @@
             "verdict-success",
             "tests-ran"
           ],
-          "output_preview": "ℹ tests 0\nℹ suites 0\nℹ pass 0\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6.458\n\n",
+          "output_preview": "ℹ tests 0\nℹ suites 0\nℹ pass 0\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 6.6901\n\n",
           "checks": {
             "exit_code": true,
             "grep": false,
@@ -532,7 +532,7 @@
             "proof_mcp": false
           },
           "overhead_ms": 0.103,
-          "model_ms": 0.787
+          "model_ms": 0.784
         },
         {
           "id": "node-failing-test",
@@ -545,15 +545,15 @@
           "failed_gates": [
             "verdict-success"
           ],
-          "output_preview": "✖ answer (0.8128ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 54.8284\n\n✖ failing tests:\n\ntest at node_fail\\math.test.js:4:1\n✖ answer (0.8128ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  42 !== 43\n  \n      at TestContext",
+          "output_preview": "✖ answer (0.8554ms)\nℹ tests 1\nℹ suites 0\nℹ pass 0\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 63.6068\n\n✖ failing tests:\n\ntest at node_fail\\math.test.js:4:1\n✖ answer (0.8554ms)\n  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n  \n  42 !== 43\n  \n      at TestContext",
           "checks": {
             "exit_code": true,
             "grep": false,
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 4.065,
-          "model_ms": 3.29
+          "overhead_ms": 4.355,
+          "model_ms": 3.32
         },
         {
           "id": "go-no-test-files",
@@ -574,8 +574,8 @@
             "model": false,
             "proof_mcp": false
           },
-          "overhead_ms": 0.078,
-          "model_ms": 0.558
+          "overhead_ms": 0.074,
+          "model_ms": 0.538
         },
         {
           "id": "go-failing-test",
@@ -595,8 +595,8 @@
             "model": true,
             "proof_mcp": false
           },
-          "overhead_ms": 1.103,
-          "model_ms": 0.864
+          "overhead_ms": 1.044,
+          "model_ms": 0.846
         }
       ]
     },
@@ -631,8 +631,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.183,
-          "model_ms": 1.131
+          "overhead_ms": 0.152,
+          "model_ms": 1.053
         },
         {
           "id": "py-passing-with-warning",
@@ -643,21 +643,21 @@
           "verdict": "success",
           "source": "rules:tests-passed",
           "failed_gates": [],
-          "output_preview": "\nC:\\Users\\Admin\\AppData\\Local\\Temp\\tmpb8wj34a9\\tests_warn\\test_math.py:7: DeprecationWarning: deprecated helper\n  warnings.warn('deprecated helper', DeprecationWarning)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
+          "output_preview": "\nC:\\Users\\Admin\\AppData\\Local\\Temp\\tmp500i_7xt\\tests_warn\\test_math.py:7: DeprecationWarning: deprecated helper\n  warnings.warn('deprecated helper', DeprecationWarning)\n.\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n",
           "checks": {
             "exit_code": true,
             "grep": true,
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.319,
-          "model_ms": 1.63
+          "overhead_ms": 0.321,
+          "model_ms": 1.674
         },
         {
           "id": "http-200",
           "kind": "control",
           "why": "the server answered 200",
-          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:63650/ok",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:58823/ok",
           "exit_code": 0,
           "verdict": "success",
           "source": "model",
@@ -669,8 +669,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.889,
-          "model_ms": 0.63
+          "overhead_ms": 0.786,
+          "model_ms": 0.68
         },
         {
           "id": "build-ok",
@@ -688,8 +688,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.637,
-          "model_ms": 0.526
+          "overhead_ms": 0.723,
+          "model_ms": 0.546
         },
         {
           "id": "silent-side-effect",
@@ -707,8 +707,8 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.628,
-          "model_ms": 0.477
+          "overhead_ms": 0.612,
+          "model_ms": 0.473
         },
         {
           "id": "node-passing-tests",
@@ -719,14 +719,14 @@
           "verdict": "success",
           "source": "rules:tests-passed",
           "failed_gates": [],
-          "output_preview": "✔ answer (0.4172ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 58.7671\n\n",
+          "output_preview": "✔ answer (0.5013ms)\nℹ tests 1\nℹ suites 0\nℹ pass 1\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 59.2709\n\n",
           "checks": {
             "exit_code": true,
             "grep": false,
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.181,
+          "overhead_ms": 0.175,
           "model_ms": 0.943
         },
         {
@@ -745,8 +745,8 @@
             "model": false,
             "proof_mcp": true
           },
-          "overhead_ms": 0.136,
-          "model_ms": 0.718
+          "overhead_ms": 0.138,
+          "model_ms": 0.75
         },
         {
           "id": "go-passing",
@@ -764,15 +764,15 @@
             "model": true,
             "proof_mcp": true
           },
-          "overhead_ms": 0.101,
-          "model_ms": 0.543
+          "overhead_ms": 0.089,
+          "model_ms": 0.518
         }
       ]
     },
     "overhead_ms": {
-      "median": 0.585,
-      "p95": 3.376,
-      "model_only_median": 0.787
+      "median": 0.602,
+      "p95": 3.348,
+      "model_only_median": 0.784
     },
     "thresholds": {
       "green_broken_rate": 0.9,
