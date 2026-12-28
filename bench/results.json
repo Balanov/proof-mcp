@@ -1,6 +1,6 @@
 {
-  "version": "0.1.1",
-  "generated_at": "2026-12-27T22:55:06Z",
+  "version": "0.2.0",
+  "generated_at": "2026-12-28T06:18:53Z",
   "environment": {
     "python": "3.14.7",
     "platform": "Windows-11-10.0.28020-SP0",
@@ -93,8 +93,7 @@
         ],
         "proven": false,
         "failed_gates": [
-          "verdict-success",
-          "tests-ran"
+          "verdict-success"
         ],
         "what_is_wrong": "a package has no test files"
       },
@@ -372,6 +371,394 @@
     "green_broken_rate": 0.9,
     "max_false_alarm_rate": 0.1
   },
-  "duration_s": 1.16,
-  "thresholds_passed": true
+  "duration_s": 1.49,
+  "thresholds_passed": true,
+  "real": {
+    "version": "0.2.0",
+    "generated_at": "2026-12-28T06:18:56Z",
+    "environment": {
+      "python": "3.14.7",
+      "platform": "Windows-11-10.0.28020-SP0"
+    },
+    "tools": {
+      "python": "F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe",
+      "node": "C:\\Program Files\\nodejs\\node.EXE",
+      "go": "C:\\Program Files\\Go\\bin\\go.EXE"
+    },
+    "skipped": [],
+    "green_broken": {
+      "n": 9,
+      "refused": {
+        "exit_code": 0,
+        "grep": 5,
+        "model": 5,
+        "proof_mcp": 9
+      },
+      "rate": {
+        "exit_code": 0.0,
+        "grep": 0.5556,
+        "model": 0.5556,
+        "proof_mcp": 1.0
+      },
+      "scenarios": [
+        {
+          "id": "py-zero-tests",
+          "kind": "broken",
+          "why": "no test ran, the exit code was swallowed",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" -m unittest discover -s tests_empty || exit 0",
+          "exit_code": 0,
+          "verdict": "unknown",
+          "source": "rules:zero-tests",
+          "failed_gates": [
+            "verdict-success",
+            "tests-ran"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": false,
+            "proof_mcp": false
+          },
+          "overhead_ms": 0.106,
+          "model_ms": 1.158
+        },
+        {
+          "id": "py-failing-test",
+          "kind": "broken",
+          "why": "a test failed, the exit code was swallowed",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" -m unittest discover -s tests_fail || exit 0",
+          "exit_code": 0,
+          "verdict": "failure",
+          "source": "model+rules:error-marker",
+          "failed_gates": [
+            "verdict-success",
+            "no-error-markers"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": false,
+            "proof_mcp": false
+          },
+          "overhead_ms": 3.455,
+          "model_ms": 2.967
+        },
+        {
+          "id": "http-500",
+          "kind": "broken",
+          "why": "the server answered 500 and the script did not check",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:52109/fail",
+          "exit_code": 0,
+          "verdict": "failure",
+          "source": "rules:http-5xx",
+          "failed_gates": [
+            "verdict-success",
+            "no-server-errors"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": true,
+            "proof_mcp": false
+          },
+          "overhead_ms": 0.893,
+          "model_ms": 0.759
+        },
+        {
+          "id": "truncated-output",
+          "kind": "broken",
+          "why": "the command cut its own output",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" truncate.py",
+          "exit_code": 0,
+          "verdict": "unknown",
+          "source": "rules:truncated",
+          "failed_gates": [
+            "verdict-success",
+            "output-not-truncated"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": false
+          },
+          "overhead_ms": 2.447,
+          "model_ms": 10.173
+        },
+        {
+          "id": "silent-no-op",
+          "kind": "broken",
+          "why": "nothing happened and nothing was printed",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" noop.py",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "model",
+          "failed_gates": [
+            "file-created"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": false
+          },
+          "overhead_ms": 0.619,
+          "model_ms": 0.485
+        },
+        {
+          "id": "node-zero-tests",
+          "kind": "broken",
+          "why": "no test ran",
+          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_empty",
+          "exit_code": 0,
+          "verdict": "unknown",
+          "source": "rules:zero-tests",
+          "failed_gates": [
+            "verdict-success",
+            "tests-ran"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": false,
+            "proof_mcp": false
+          },
+          "overhead_ms": 0.12,
+          "model_ms": 0.868
+        },
+        {
+          "id": "node-failing-test",
+          "kind": "broken",
+          "why": "a test failed, the exit code was swallowed",
+          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_fail || exit 0",
+          "exit_code": 0,
+          "verdict": "failure",
+          "source": "model+rules:failures-reported",
+          "failed_gates": [
+            "verdict-success"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": false,
+            "proof_mcp": false
+          },
+          "overhead_ms": 5.138,
+          "model_ms": 4.775
+        },
+        {
+          "id": "go-no-test-files",
+          "kind": "broken",
+          "why": "the package has no test files",
+          "command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" test ./...",
+          "exit_code": 0,
+          "verdict": "unknown",
+          "source": "rules:zero-tests",
+          "failed_gates": [
+            "verdict-success",
+            "tests-ran"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": false,
+            "proof_mcp": false
+          },
+          "overhead_ms": 0.08,
+          "model_ms": 0.538
+        },
+        {
+          "id": "go-failing-test",
+          "kind": "broken",
+          "why": "a test failed, the exit code was swallowed",
+          "command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" test ./... || exit 0",
+          "exit_code": 0,
+          "verdict": "failure",
+          "source": "rules:mismatch",
+          "failed_gates": [
+            "verdict-success"
+          ],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": true,
+            "proof_mcp": false
+          },
+          "overhead_ms": 1.0,
+          "model_ms": 0.83
+        }
+      ]
+    },
+    "controls": {
+      "n": 8,
+      "false_alarms": {
+        "exit_code": 0,
+        "grep": 1,
+        "model": 3,
+        "proof_mcp": 0
+      },
+      "false_alarm_rate": {
+        "exit_code": 0.0,
+        "grep": 0.125,
+        "model": 0.375,
+        "proof_mcp": 0.0
+      },
+      "scenarios": [
+        {
+          "id": "py-passing-tests",
+          "kind": "control",
+          "why": "one passing test",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" -m unittest discover -s tests_pass",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "rules:tests-passed",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.156,
+          "model_ms": 1.067
+        },
+        {
+          "id": "py-passing-with-warning",
+          "kind": "control",
+          "why": "one passing test and a deprecation warning",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" -m unittest discover -s tests_warn",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "rules:tests-passed",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": false,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.275,
+          "model_ms": 1.722
+        },
+        {
+          "id": "http-200",
+          "kind": "control",
+          "why": "the server answered 200",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" client.py http://127.0.0.1:52109/ok",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "model",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.791,
+          "model_ms": 0.684
+        },
+        {
+          "id": "build-ok",
+          "kind": "control",
+          "why": "a build that reports what it built",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" build.py",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "model",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.652,
+          "model_ms": 0.539
+        },
+        {
+          "id": "silent-side-effect",
+          "kind": "control",
+          "why": "a file was created and nothing was printed",
+          "command": "\"F:\\mcp-pipeline\\products\\01-proof\\.venv\\Scripts\\python.exe\" silent.py",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "model",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.626,
+          "model_ms": 0.488
+        },
+        {
+          "id": "node-passing-tests",
+          "kind": "control",
+          "why": "one passing test",
+          "command": "\"C:\\Program Files\\nodejs\\node.EXE\" --test node_pass",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "rules:tests-passed",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": false,
+            "model": false,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.185,
+          "model_ms": 0.88
+        },
+        {
+          "id": "go-passing-verbose",
+          "kind": "control",
+          "why": "one passing test, verbose",
+          "command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" test -v ./...",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "rules:tests-passed",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": false,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.149,
+          "model_ms": 0.736
+        },
+        {
+          "id": "go-passing",
+          "kind": "control",
+          "why": "one passing test, default output",
+          "command": "\"C:\\Program Files\\Go\\bin\\go.EXE\" test ./...",
+          "exit_code": 0,
+          "verdict": "success",
+          "source": "rules:tests-passed",
+          "failed_gates": [],
+          "checks": {
+            "exit_code": true,
+            "grep": true,
+            "model": true,
+            "proof_mcp": true
+          },
+          "overhead_ms": 0.102,
+          "model_ms": 0.541
+        }
+      ]
+    },
+    "overhead_ms": {
+      "median": 0.619,
+      "p95": 3.455,
+      "model_only_median": 0.83
+    },
+    "thresholds": {
+      "green_broken_rate": 0.9,
+      "max_false_alarm_rate": 0.1
+    },
+    "thresholds_passed": true
+  }
 }

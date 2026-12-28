@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 - 2026-12-28
+
+- Real-tool benchmark (`proof-mcp bench --real`): real runs of Python's unittest, Node's test runner, the Go toolchain and a local HTTP server, compared against three alternative checks (exit code, grep, the model alone). proof-mcp refuses 9 of 9 green-but-broken runs with no false alarms on 8 clean runs; grep refuses 5 of 9 with 1 false alarm; the model alone refuses 5 of 9 with 3 false alarms.
+- Test-runner detection accepts paths and `.exe`, `.cmd`, `.bat` extensions.
+- Test counting reads Node's summary line and Go's `ok` lines.
+- The real-tool benchmark runs in CI on Ubuntu, Windows and macOS.
+- macOS CI runs one Python version; two macOS matrix jobs were cancelled in the queue.
+
 ## 0.1.1 - 2026-12-28
 
 - Fixed a test that compared a temporary directory by full path and failed on Windows runners where the path uses a short name.

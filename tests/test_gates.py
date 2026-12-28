@@ -35,6 +35,16 @@ class GateTests(unittest.TestCase):
     def test_non_test_command_has_no_tests_ran_gate(self):
         self.assertNotIn("tests_ran", [g.kind for g in default_gates("python build.py")])
 
+    def test_test_runners_with_paths_and_extensions(self):
+        for command in (
+            '"C:\\Program Files\\nodejs\\node.EXE" --test node_pass',
+            '"C:\\Program Files\\Go\\bin\\go.EXE" test ./...',
+            '"C:\\Python314\\python.exe" -m pytest -q',
+            "npm.cmd test",
+            "./gradlew.bat test",
+        ):
+            self.assertIn("tests_ran", [gate.kind for gate in default_gates(command)], command)
+
     def test_unknown_verdict_is_never_proven(self):
         cls = replace(self.cls, label="unknown")
         gate = Gate("v", "verdict_is", "blocking", {"labels": ["success"]})

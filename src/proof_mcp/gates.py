@@ -16,11 +16,13 @@ from .runner import RunResult
 
 SEVERITIES = ("blocking", "advisory")
 
+EXT = r"(?:\.(?:exe|cmd|bat))?"
+Q = r"[\"']?"
 TEST_RUNNER = re.compile(
-    r"(?:^|\s)(?:pytest|py\.test|unittest|jest|vitest|mocha|ava|rspec|phpunit|ctest|tox|nox|"
-    r"npm\s+(?:run\s+)?test|yarn\s+test|pnpm\s+test|go\s+test|cargo\s+(?:nextest|test)|"
-    r"dotnet\s+test|mvn(?:\s+\S+)*\s+test|gradlew?(?:\s+\S+)*\s+test|bazel\s+test|"
-    r"make\s+(?:check|test))(?:\s|$)",
+    r"(?:^|[\s\\/\"'])(?:pytest|py\.test|unittest|jest|vitest|mocha|ava|rspec|phpunit|ctest|tox|nox|"
+    rf"npm{EXT}{Q}\s+(?:run\s+)?test|yarn{EXT}{Q}\s+test|pnpm{EXT}{Q}\s+test|go{EXT}{Q}\s+test|node{EXT}{Q}\s+--test|cargo{EXT}{Q}\s+(?:nextest|test)|"
+    rf"dotnet{EXT}{Q}\s+test|mvn{EXT}{Q}(?:\s+\S+)*\s+test|gradlew?{EXT}{Q}(?:\s+\S+)*\s+test|bazel{EXT}{Q}\s+test|"
+    rf"make{EXT}{Q}\s+(?:check|test)){Q}(?:\s|$)",
     re.IGNORECASE,
 )
 
@@ -29,6 +31,8 @@ DESELECTED = re.compile(r"(\d+)\s+deselected", re.IGNORECASE)
 SKIPPED = re.compile(r"(\d+)\s+skipped", re.IGNORECASE)
 JEST_LINE = re.compile(r"^\s*Tests:\s+(.*)$", re.IGNORECASE | re.MULTILINE)
 GO_CASES = re.compile(r"^\s*--- (?:PASS|FAIL|SKIP): \w+", re.IGNORECASE | re.MULTILINE)
+NODE_TESTS = re.compile(r"^\s*[ℹi]\s+tests\s+(\d+)", re.IGNORECASE | re.MULTILINE)
+GO_OK = re.compile(r"^ok\s+\S+\s+[0-9.]+s\b", re.MULTILINE)
 DOTNET = re.compile(r"Failed:\s*(\d+),\s*Passed:\s*(\d+)", re.IGNORECASE)
 COUNT_PATTERNS = (
     re.compile(r"\bran\s+(\d+)\s+tests?\b", re.IGNORECASE),
@@ -106,6 +110,12 @@ def count_tests(text: str) -> int | None:
     cases = GO_CASES.findall(text)
     if cases:
         return len(cases)
+    node = NODE_TESTS.search(text)
+    if node:
+        return int(node.group(1))
+    ok_lines = GO_OK.findall(text)
+    if ok_lines:
+        return len(ok_lines)
     return None
 
 

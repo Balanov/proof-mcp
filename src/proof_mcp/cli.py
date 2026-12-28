@@ -111,11 +111,25 @@ def _cmd_bench(args: argparse.Namespace) -> int:
 
     try:
         result = run_benchmark(args.out)
+        if args.real:
+            from .bench_real import format_real_summary, run_real_benchmark
+
+            real = run_real_benchmark(args.out)
+            result["real"] = real
+            if args.out:
+                from pathlib import Path
+
+                Path(args.out).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     except FileNotFoundError as exc:
         print(f"proof-mcp bench: {exc}", file=sys.stderr)
         return 2
     print(format_summary(result))
-    return 0 if result["thresholds_passed"] else 1
+    passed = result["thresholds_passed"]
+    if args.real:
+        print()
+        print(format_real_summary(result["real"]))
+        passed = passed and result["real"]["thresholds_passed"]
+    return 0 if passed else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -170,6 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     bench = sub.add_parser("bench", help="run the reproducible benchmark")
     bench.add_argument("--out", help="write the results as JSON")
+    bench.add_argument("--real", action="store_true", help="also run the real-tool benchmark (Python, Node, Go, HTTP)")
     bench.set_defaults(func=_cmd_bench)
     return parser
 

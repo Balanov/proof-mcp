@@ -21,7 +21,7 @@ jobs:
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -e .
       - run: python -m unittest discover -s tests -v
-      - run: python -m proof_mcp bench --out bench-results-${{ matrix.os }}-${{ matrix.python }}.json
+      - run: python -m proof_mcp bench --real --out bench-results-${{ matrix.os }}-${{ matrix.python }}.json
       - uses: actions/upload-artifact@v4
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.12'
         with:

@@ -62,14 +62,27 @@ That is `python examples/demo.py`, unedited.
 
 Run it yourself: `python -m proof_mcp bench` writes `bench/results.json`.
 
-Two limits on these numbers. The 192 records are synthetic (the held-out set of verdict-tiny, CC0). The 27 scenarios run Python snippets that reproduce a tool's exact output and exit code, with the real tool's command line as the command text, so they measure the rules and the gates rather than the tools. The rules were written after a first benchmark run that scored 88% on the scenarios and 72.9% on the held-out records; the held-out set is what keeps them from only fitting the scenarios.
+### Real tools
+
+The same question on real runs: Python's unittest, Node's test runner, the Go toolchain and a local HTTP server, with `|| exit 0` where a pipeline swallows the exit code. Four checks answer it for every run.
+
+| Check | Green-but-broken runs refused (9) | False alarms on clean runs (8) |
+|---|---|---|
+| exit code | 0 of 9 | 0 of 8 |
+| grep for fail, error, panic, traceback | 5 of 9 | 1 of 8 |
+| verdict-tiny alone | 5 of 9 | 3 of 8 |
+| proof-mcp | 9 of 9 | 0 of 8 |
+
+Overhead per run: median 0.6 ms, p95 3.4 ms, on Windows 11 with Python 3.14. Reproduce with `python -m proof_mcp bench --real`.
+
+Two limits on these numbers. The 192 records are synthetic (the held-out set of verdict-tiny, CC0). The 27 scenarios run Python snippets that reproduce a tool's exact output and exit code, with the real tool's command line as the command text, so they measure the rules and the gates rather than the tools. The rules were written after a first benchmark run that scored 88% on the scenarios and 72.9% on the held-out records; the held-out set is what keeps them from only fitting the scenarios. The real runs are nine broken and eight clean commands on one machine (Windows 11, Python 3.14, Node 26, Go 1.27).
 
 ## Install
 
-The package is not on PyPI yet. Until it is, install the wheel from the [latest release](https://github.com/Balanov/proof-mcp/releases/latest):
-
 ```sh
-python -m pip install proof_mcp-0.1.1-py3-none-any.whl
+pipx install proof-mcp        # isolated CLI and server
+uvx proof-mcp serve           # one-shot
+pip install proof-mcp
 ```
 
 From source:
@@ -187,7 +200,7 @@ The raw output in `.proof/` is not redacted. Add `.proof/` to `.gitignore` (this
 
 ```sh
 python -m unittest discover -s tests -v
-python -m proof_mcp bench --out bench/results.json
+python -m proof_mcp bench --real --out bench/results.json
 python examples/demo.py
 ```
 
