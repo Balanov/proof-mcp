@@ -9,6 +9,14 @@
 
 [English](README.md) · [Русский](README_RU.md)
 
+[![The $100 test: Node exited 0 after running zero tests. Download the 37-second MP4.](https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)
+
+**[Download the 37s demo (MP4)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)** · **[Run it offline (ZIP)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-demo.zip)**
+
+Unzip and run `python demo.py` with Python 3.10+ and Node.js. No pip install.
+
+One passing test fooled the default check. Requiring two tests rejected the same saved run. A count alone cannot tell you *which* tests ran.
+
 **The problem.** Your agent runs the tests, sees exit code 0 and reports that the task is done. Sometimes no test ran. Sometimes the response body says 500. Sometimes the output was cut and the error went with it. The exit code is the weakest signal a command gives you.
 
 **What you get.**
