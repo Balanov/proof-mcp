@@ -2,20 +2,29 @@
 
 **Код возврата 0 не является доказательством.** MCP-сервер, который даёт вашему агенту способность доказать свою работу.
 
+<a href="https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg?inline=1"><img width="100%" src="https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg?inline=1" alt="Тест с ошибкой не запустился. Node вернул 0. Повторная проверка того же отчёта выявила пропуск."></a>
+
+<details>
+<summary><strong>Что запустилось на самом деле? Развернуть пять проверок</strong></summary>
+
+| Этап | Запущено тестов | Код Node | Минимум | `proven` |
+|---|---:|---:|---:|:---:|
+| Node не нашёл `shipping.check.cjs` | 0 | 0 | 1 | false |
+| Запустился только тест для $101 | 1 | 0 | 1 | true |
+| Проверили тот же отчёт повторно | 1 | 0 | 2 | false |
+| Переименовали в `shipping.test.cjs` | 2 | 1 | 2 | false |
+| Заменили `subtotal > 100` на `subtotal >= 100` | 2 | 0 | 2 | true |
+
+При запуске по имени тест на $100 падает. При повторной проверке одного сохранённого теста вердикт остался `success`, но результат стал `proven: false`. Мы сохранили стандартные проверки и подняли только `tests_ran.params.min`. Количество не доказывает, какие именно тесты прошли.
+
+</details>
+
 [![CI](https://github.com/Balanov/proof-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Balanov/proof-mcp/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Balanov/proof-mcp)](https://github.com/Balanov/proof-mcp/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Balanov/proof-mcp?style=social)](https://github.com/Balanov/proof-mcp)
 
 [English](README.md) · [Русский](README_RU.md)
-
-[![Тест на $100: Node вернул 0, не запустив ни одного теста. Скачать ролик на английском.](https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)
-
-**[Скачать ролик (37 с, MP4)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)** · **[Повторить офлайн (ZIP)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-demo.zip)**
-
-Распакуйте архив и запустите `python demo.py`. Нужны Python 3.10+ и Node.js. Устанавливать пакеты через pip не нужно.
-
-Один успешный тест прошёл проверку по умолчанию. Когда мы потребовали два теста, тот же сохранённый запуск не прошёл проверку. По количеству нельзя узнать, *какие именно* тесты запустились.
 
 **Проблема.** Агент запускает тесты, видит код возврата 0 и сообщает, что задача выполнена. Иногда не запустился ни один тест. Иногда в теле ответа написано 500. Иногда вывод обрезан, и ошибка ушла вместе с обрезанным куском. Код возврата — самый слабый сигнал, который даёт команда.
 

@@ -2,20 +2,29 @@
 
 **Exit code 0 is not proof.** An MCP server that gives your coding agent the ability to prove its work.
 
+<a href="https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg?inline=1"><img width="100%" src="https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg?inline=1" alt="I wrote a failing test. Node returned 0 because the test was never discovered."></a>
+
+<details>
+<summary><strong>What actually ran? See the five checks</strong></summary>
+
+| Step | Tests run | Node exit | Minimum | `proven` |
+|---|---:|---:|---:|:---:|
+| Node missed `shipping.check.cjs` | 0 | 0 | 1 | false |
+| Only the $101 case ran | 1 | 0 | 1 | true |
+| Recheck that same saved run | 1 | 0 | 2 | false |
+| Rename to `shipping.test.cjs` | 2 | 1 | 2 | false |
+| Fix `subtotal > 100` to `subtotal >= 100` | 2 | 0 | 2 | true |
+
+The $100 test fails when run by name. The second check of the one-test run kept `verdict: success` but returned `proven: false`. The policy kept all default gates and raised only `tests_ran.params.min`. A count alone cannot prove which tests ran.
+
+</details>
+
 [![CI](https://github.com/Balanov/proof-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Balanov/proof-mcp/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/Balanov/proof-mcp)](https://github.com/Balanov/proof-mcp/releases/latest)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Balanov/proof-mcp?style=social)](https://github.com/Balanov/proof-mcp)
 
 [English](README.md) · [Русский](README_RU.md)
-
-[![The $100 test: Node exited 0 after running zero tests. Download the 37-second MP4.](https://raw.githubusercontent.com/Balanov/proof-mcp/main/docs/readme/the-100-test.svg)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)
-
-**[Download the 37s demo (MP4)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-the-100-dollar-test.mp4)** · **[Run it offline (ZIP)](https://github.com/Balanov/proof-mcp/releases/download/v0.2.1/proof-mcp-demo.zip)**
-
-Unzip and run `python demo.py` with Python 3.10+ and Node.js. No pip install.
-
-One passing test fooled the default check. Requiring two tests rejected the same saved run. A count alone cannot tell you *which* tests ran.
 
 **The problem.** Your agent runs the tests, sees exit code 0 and reports that the task is done. Sometimes no test ran. Sometimes the response body says 500. Sometimes the output was cut and the error went with it. The exit code is the weakest signal a command gives you.
 
