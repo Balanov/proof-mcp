@@ -94,6 +94,12 @@ Overhead per run: median 0.6 ms, p95 3.4 ms, on Windows 11 with Python 3.14. Rep
 
 Two limits on these numbers. The 192 records are synthetic (the held-out set of verdict-tiny, CC0). The 27 scenarios run Python snippets that reproduce a tool's exact output and exit code, with the real tool's command line as the command text, so they measure the rules and the gates rather than the tools. The rules were written after a first benchmark run that scored 88% on the scenarios and 72.9% on the held-out records; the held-out set is what keeps them from only fitting the scenarios. The real runs are nine broken and eight clean commands on one machine (Windows 11, Python 3.14, Node 26, Go 1.27).
 
+## Try it online
+
+[![Balanov/proof-mcp MCP server](https://glama.ai/mcp/servers/Balanov/proof-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Balanov/proof-mcp)
+
+The [Glama listing](https://glama.ai/mcp/servers/Balanov/proof-mcp) shows the tools and a quality score, and lets you test the server online with the MCP Inspector before installing.
+
 ## Install
 
 ```sh
