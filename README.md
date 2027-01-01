@@ -225,4 +225,6 @@ python examples/demo.py
 
 MIT. proof-mcp depends on [verdict-tiny](https://github.com/Balanov/verdict) (Apache-2.0) and [mcp-attest](https://github.com/Balanov/mcp-attest) (MIT).
 
+<!-- mcp-name: io.github.Balanov/proof-mcp -->
+
 **Track it.** [Star the repository](https://github.com/Balanov/proof-mcp) if the server saves you from a green lie · [Releases](https://github.com/Balanov/proof-mcp/releases) · [Changelog](CHANGELOG.md)

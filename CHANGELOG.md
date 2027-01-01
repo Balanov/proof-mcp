@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 - 2027-01-01
+
+- Registry metadata for the MCP Registry: `server.json` and an `mcp-name` marker in the README.
+- A `publish-mcp` workflow publishes the server to the MCP Registry from a version tag, after the PyPI release.
+
 ## 0.2.1 - 2026-12-28
 
 - The real-tool benchmark passes file paths to `node --test`, counts only runs that are green on the host, and keeps a short output preview for every run. It now passes on the Linux and Windows runners.
